@@ -1,0 +1,276 @@
+=== Journey 1: dead-code cleanup, mixed library
+vet exit=0
+$ messgo ./j1 text unusedcode
+j1/types.go:38  UnusedPrivateMethod  Avoid unused private methods such as 'flush'.
+j1/types.go:49  UnusedPrivateMethod  Avoid unused private methods such as 'reset'.
+j1/types.go:60  UnusedPrivateMethod  Avoid unused private methods such as 'visit'.
+j1/types.go:79  UnusedPrivateField   Avoid unused private fields such as 'a'.
+j1/types.go:79  UnusedPrivateField   Avoid unused private fields such as 'b'.
+exit=2
+=== Journey 2: design ruleset
+vet exit=0
+$ messgo ./j2 text design
+j2/main.go:14  GlobalVariable           Avoid using the mutable global variable counter.
+j2/main.go:16  GlobalVariable           Avoid using the mutable global variable registry.
+j2/main.go:19  GlobalVariable           Avoid using the mutable global variable cache.
+j2/main.go:20  GlobalVariable           Avoid using the mutable global variable hits.
+j2/main.go:27  ExitExpression           The method Quit() contains an exit expression.
+j2/main.go:35  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:37  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:41  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:43  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:45  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:59  CountInLoopExpression    Avoid using len() function in for loops.
+j2/main.go:62  CountInLoopExpression    Avoid using len() function in for loops.
+j2/main.go:64  CountInLoopExpression    Avoid using cap() function in for loops.
+j2/main.go:69  CountInLoopExpression    Avoid using len() function in for loops.
+j2/main.go:75  DevelopmentCodeFragment  The function Dbg() calls the typical debug function print() which is mostly only used during development.
+j2/main.go:76  DevelopmentCodeFragment  The function Dbg() calls the typical debug function println() which is mostly only used during development.
+j2/main.go:79  DevelopmentCodeFragment  The function Dbg() calls the typical debug function println() which is mostly only used during development.
+j2/main.go:80  DevelopmentCodeFragment  The function Dbg() calls the typical debug function println() which is mostly only used during development.
+j2/main.go:81  DevelopmentCodeFragment  The function Dbg() calls the typical debug function print() which is mostly only used during development.
+j2/main.go:84  GotoStatement            The function Mutate() utilizes a goto statement.
+j2/main.go:97  DevelopmentCodeFragment  The function init() calls the typical debug function println() which is mostly only used during development.
+exit=2
+$ messgo ./j2 text go
+j2/main.go:23  UnusedPrivateField       Avoid unused private fields such as 'name'.
+j2/main.go:34  CyclomaticComplexity     The function Check() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.
+j2/main.go:35  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:37  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:41  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:43  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:45  EmptyCatchBlock          Avoid empty error-handling blocks (if err != nil {}) in Check.
+j2/main.go:75  DevelopmentCodeFragment  The function Dbg() calls the typical debug function print() which is mostly only used during development.
+j2/main.go:76  DevelopmentCodeFragment  The function Dbg() calls the typical debug function println() which is mostly only used during development.
+j2/main.go:79  DevelopmentCodeFragment  The function Dbg() calls the typical debug function println() which is mostly only used during development.
+j2/main.go:80  DevelopmentCodeFragment  The function Dbg() calls the typical debug function println() which is mostly only used during development.
+j2/main.go:81  DevelopmentCodeFragment  The function Dbg() calls the typical debug function print() which is mostly only used during development.
+j2/main.go:84  GotoStatement            The function Mutate() utilizes a goto statement.
+j2/main.go:97  DevelopmentCodeFragment  The function init() calls the typical debug function println() which is mostly only used during development.
+exit=2
+$ messgo ./j2b/exitshadow text design
+exit=0
+$ messgo ./j2b/glob text design
+exit=0
+$ messgo ./j2b/lit text design
+exit=0
+$ messgo ./j2b/nilptr text design
+j2b/nilptr/main.go:7  EmptyCatchBlock  Avoid empty error-handling blocks (if err != nil {}) in main.
+exit=2
+$ messgo ./j2b/shadowfn text design
+j2b/shadowfn/main.go:8  DevelopmentCodeFragment  The function main() calls the typical debug function print() which is mostly only used during development.
+exit=2
+$ messgo ./j2b/shadowlocal text design
+j2b/shadowlocal/main.go:6  DevelopmentCodeFragment  The function render() calls the typical debug function println() which is mostly only used during development.
+j2b/shadowlocal/main.go:8  CountInLoopExpression    Avoid using len() function in for loops.
+exit=2
+$ messgo ./methods text go
+exit=0
+$ messgo ./fatal text design
+exit=0
+$ messgo ./j2d text j2d/p.xml
+j2d/main.go:10  GlobalVariable           Avoid using the mutable global variable ErrX.
+j2d/main.go:12  CouplingBetweenObjects   The class hub has a coupling between objects value of 4. Consider to reduce the number of dependencies under 3.
+j2d/main.go:12  LackOfCohesionOfMethods  The class hub has a lack of cohesion of methods (LCOM4) value of 2. Its methods form 2 groups that share no state; consider splitting it to keep the value at 1.
+j2d/main.go:23  DevelopmentCodeFragment  The function Print() calls the typical debug function fmt.Println() which is mostly only used during development.
+exit=2
+$ messgo ./j2d text j2d/p.xml --only DevelopmentCodeFragment
+j2d/main.go:23  DevelopmentCodeFragment  The function Print() calls the typical debug function fmt.Println() which is mostly only used during development.
+exit=2
+$ messgo ./j2d text j2d/p.xml --disable DevelopmentCodeFragment,GlobalVariable
+j2d/main.go:12  CouplingBetweenObjects   The class hub has a coupling between objects value of 4. Consider to reduce the number of dependencies under 3.
+j2d/main.go:12  LackOfCohesionOfMethods  The class hub has a lack of cohesion of methods (LCOM4) value of 2. Its methods form 2 groups that share no state; consider splitting it to keep the value at 1.
+exit=2
+=== Journey 3: team policy and CI reports
+$ messgo . text p.xml
+my pkg/a #1.go:3  DevelopmentCodeFragment  The function A() calls the typical debug function println() which is mostly only used during development.
+pkg/b.go:3        DevelopmentCodeFragment  The function B() calls the typical debug function println() which is mostly only used during development.
+pkg/bad.go	-	pkg/bad.go:3:8: expected '(', found 'EOF' (and 4 more errors)
+exit=3
+$ messgo .,pkg text p.xml
+my pkg/a #1.go:3  DevelopmentCodeFragment  The function A() calls the typical debug function println() which is mostly only used during development.
+pkg/b.go:3        DevelopmentCodeFragment  The function B() calls the typical debug function println() which is mostly only used during development.
+pkg/bad.go	-	pkg/bad.go:3:8: expected '(', found 'EOF' (and 4 more errors)
+exit=3
+$ messgo . text p.xml --minimumpriority 3
+pkg/bad.go	-	pkg/bad.go:3:8: expected '(', found 'EOF' (and 4 more errors)
+exit=3
+$ messgo . text p.xml --minimumpriority 1
+pkg/bad.go	-	pkg/bad.go:3:8: expected '(', found 'EOF' (and 4 more errors)
+exit=3
+$ messgo pkg/b.go text p.xml --minimumpriority 1
+exit=0
+$ messgo --exclude bad . text p.xml
+my pkg/a #1.go:3  DevelopmentCodeFragment  The function A() calls the typical debug function println() which is mostly only used during development.
+pkg/b.go:3        DevelopmentCodeFragment  The function B() calls the typical debug function println() which is mostly only used during development.
+exit=2
+$ messgo . text p.xml --exclude=gen,bad
+error: unknown option: --exclude=gen,bad
+exit=1
+$ messgo . text p.xml --maximumpriority=4
+error: unknown option: --maximumpriority=4
+exit=1
+$ messgo gen/g.go text p.xml
+exit=0
+$ messgo $DIR/pkg/b.go text p.xml
+$DIR/pkg/b.go:3  DevelopmentCodeFragment  The function B() calls the typical debug function println() which is mostly only used during development.
+exit=2
+$ messgo pkg, text p.xml --ignore-errors-on-exit
+pkg/b.go:3  DevelopmentCodeFragment  The function B() calls the typical debug function println() which is mostly only used during development.
+pkg/bad.go	-	pkg/bad.go:3:8: expected '(', found 'EOF' (and 4 more errors)
+exit=2
+$ messgo . text p.xml --reportfile pkg
+error: open pkg: is a directory
+exit=1
+$ messgo . text p.xml --reportfile /dev/null
+exit=3
+$ messgo missing text p.xml
+error: stat missing: no such file or directory
+exit=1
+$ messgo . github p.xml
+::warning file=my pkg/a #1.go,line=3,col=1::The function A() calls the typical debug function println() which is mostly only used during development. (DevelopmentCodeFragment)
+::warning file=pkg/b.go,line=3,col=1::The function B() calls the typical debug function println() which is mostly only used during development. (DevelopmentCodeFragment)
+::error file=pkg/bad.go::pkg/bad.go:3:8: expected '(', found 'EOF' (and 4 more errors)
+exit=3
+$ messgo . gitlab p.xml
+[
+    {
+        "type": "issue",
+        "check_name": "DevelopmentCodeFragment",
+        "description": "The function A() calls the typical debug function println() which is mostly only used during development.",
+        "fingerprint": "6d7920706b672f612023312e676f3a333a446576656c6f706d656e74436f6465467261676d656e743a5468652066756e6374696f6e204128292063616c6c7320746865207479706963616c2064656275672066756e6374696f6e207072696e746c6e2829207768696368206973206d6f73746c79206f6e6c79207573656420647572696e6720646576656c6f706d656e742e",
+        "severity": "minor",
+        "location": {
+            "path": "my pkg/a #1.go",
+            "lines": {
+                "begin": 3
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "DevelopmentCodeFragment",
+        "description": "The function B() calls the typical debug function println() which is mostly only used during development.",
+        "fingerprint": "706b672f622e676f3a333a446576656c6f706d656e74436f6465467261676d656e743a5468652066756e6374696f6e204228292063616c6c7320746865207479706963616c2064656275672066756e6374696f6e207072696e746c6e2829207768696368206973206d6f73746c79206f6e6c79207573656420647572696e6720646576656c6f706d656e742e",
+        "severity": "minor",
+        "location": {
+            "path": "pkg/b.go",
+            "lines": {
+                "begin": 3
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "parse-error",
+        "description": "pkg/bad.go:3:8: expected '(', found 'EOF' (and 4 more errors)",
+        "fingerprint": "706b672f6261642e676f3a706b672f6261642e676f3a333a383a206578706563746564202728272c20666f756e642027454f46272028616e642034206d6f7265206572726f727329",
+        "severity": "blocker",
+        "location": {
+            "path": "pkg/bad.go",
+            "lines": {
+                "begin": 0
+            }
+        }
+    }
+]
+exit=3
+$ messgo . checkstyle p.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="dev">
+  <file name="my pkg/a #1.go">
+    <error line="3" column="1" severity="info" message="The function A() calls the typical debug function println() which is mostly only used during development." source="Design Rules/DevelopmentCodeFragment"/>
+  </file>
+  <file name="pkg/b.go">
+    <error line="3" column="1" severity="info" message="The function B() calls the typical debug function println() which is mostly only used during development." source="Design Rules/DevelopmentCodeFragment"/>
+  </file>
+  <file name="pkg/bad.go">
+    <error line="0" column="1" severity="error" message="pkg/bad.go:3:8: expected &#039;(&#039;, found &#039;EOF&#039; (and 4 more errors)" source="messgo/parse-error"/>
+  </file>
+</checkstyle>
+exit=3
+$ messgo . sarif p.xml
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "messgo",
+          "version": "dev",
+          "rules": [
+            {
+              "id": "DevelopmentCodeFragment",
+              "name": "DevelopmentCodeFragment",
+              "helpUri": "https://phpmd.org/rules/design.html#developmentcodefragment",
+              "shortDescription": {
+                "text": "Functions like var_dump(), print_r() etc. are normally only used during development\nand therefore such calls in production code are a good indicator that they were\njust forgotten."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "DevelopmentCodeFragment",
+          "level": "warning",
+          "message": {
+            "text": "The function A() calls the typical debug function println() which is mostly only used during development."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "my pkg/a #1.go"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DevelopmentCodeFragment",
+          "level": "warning",
+          "message": {
+            "text": "The function B() calls the typical debug function println() which is mostly only used during development."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pkg/b.go"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "",
+          "level": "error",
+          "message": {
+            "text": "pkg/bad.go:3:8: expected '(', found 'EOF' (and 4 more errors)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pkg/bad.go"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+exit=3
+saved ../j3.sarif exit=3

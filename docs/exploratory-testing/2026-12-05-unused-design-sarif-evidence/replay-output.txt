@@ -1,0 +1,140 @@
+=== Bug 1: interfaces that are not top-level named types
+--- assert
+vet exit=0
+flushed
+assert/main.go:7  UnusedPrivateMethod  Avoid unused private methods such as 'flush'.
+messgo unusedcode exit=2
+--- typeswitch
+vet exit=0
+flushed
+typeswitch/main.go:7  UnusedPrivateMethod  Avoid unused private methods such as 'flush'.
+messgo unusedcode exit=2
+--- constraint
+vet exit=0
+reset
+constraint/main.go:7  UnusedPrivateMethod  Avoid unused private methods such as 'reset'.
+messgo unusedcode exit=2
+--- literal
+vet exit=0
+visit
+literal/main.go:7  UnusedPrivateMethod  Avoid unused private methods such as 'visit'.
+messgo unusedcode exit=2
+--- structfield
+vet exit=0
+flushed
+structfield/main.go:7  UnusedPrivateMethod  Avoid unused private methods such as 'flush'.
+messgo unusedcode exit=2
+--- localiface
+vet exit=0
+flushed
+localiface/main.go:7  UnusedPrivateMethod  Avoid unused private methods such as 'flush'.
+messgo unusedcode exit=2
+--- control: top-level named interface
+--- toplevel
+vet exit=0
+flushed
+messgo unusedcode exit=0
+--- assert
+vet exit=0
+flushed
+assert/main.go:7  UnusedPrivateMethod  Avoid unused private methods such as 'flush'.
+messgo go exit=2
+--- assert with the reported declaration deleted
+not flushable
+go run exit=0
+--- typeswitch with the reported declaration deleted
+go run exit=0
+--- constraint with the reported declaration deleted
+# replay/del/constraint
+del/constraint/main.go:14:23: in call to resetAll, T (type node) does not satisfy interface{reset()} (missing method reset)
+go run exit=1
+--- literal with the reported declaration deleted
+# replay/del/literal
+del/literal/main.go:9:43: cannot use leaf{} (value of struct type leaf) as interface{visit()} value in array or slice literal: leaf does not implement interface{visit()} (missing method visit)
+go run exit=1
+--- structfield with the reported declaration deleted
+# replay/del/structfield
+del/structfield/main.go:13:17: cannot use res{} (value of struct type res) as interface{flush()} value in struct literal: res does not implement interface{flush()} (missing method flush)
+go run exit=1
+--- localiface with the reported declaration deleted
+# replay/del/localiface
+del/localiface/main.go:10:18: cannot use res{} (value of struct type res) as flusher value in variable declaration: res does not implement flusher (missing method flush)
+go run exit=1
+=== Bug 2: members used through a pointer conversion
+--- ptrfield
+vet exit=0
+0
+ptrfield/main.go:5  UnusedPrivateField  Avoid unused private fields such as 'code'.
+ptrfield/main.go:7  UnusedPrivateField  Avoid unused private fields such as 'code'.
+messgo unusedcode exit=2
+--- ptrmethod
+vet exit=0
+show
+ptrmethod/main.go:7  UnusedPrivateMethod  Avoid unused private methods such as 'show'.
+messgo unusedcode exit=2
+--- ptrnil
+vet exit=0
+ptrnil/main.go:5  UnusedPrivateField  Avoid unused private fields such as 'code'.
+messgo unusedcode exit=2
+--- ptrparam
+vet exit=0
+0
+ptrparam/main.go:5  UnusedPrivateField  Avoid unused private fields such as 'code'.
+messgo unusedcode exit=2
+--- control: no conversion
+--- ptrcontrol
+vet exit=0
+0
+messgo unusedcode exit=0
+--- ptrmethod with the reported declaration deleted
+# replay/del/ptrmethod
+del/ptrmethod/main.go:12:4: v.show undefined (type *view has no field or method show)
+go run exit=1
+--- ptrfield with the reported declaration deleted
+# replay/del/ptrfield
+del/ptrfield/main.go:10:22: cannot convert &wire{} (value of type *wire) to type *view
+go run exit=1
+=== Bug 3: fields required by a struct conversion
+--- convert
+vet exit=0
+"" ""
+convert/main.go:6  UnusedPrivateField  Avoid unused private fields such as 'a'.
+convert/main.go:6  UnusedPrivateField  Avoid unused private fields such as 'b'.
+messgo unusedcode exit=2
+--- convert
+vet exit=0
+"" ""
+convert/main.go:6  UnusedPrivateField  Avoid unused private fields such as 'a'.
+convert/main.go:6  UnusedPrivateField  Avoid unused private fields such as 'b'.
+messgo go exit=2
+--- convert with the reported declaration deleted
+# replay/del/convert
+del/convert/main.go:15:14: cannot convert d (variable of struct type dto) to type View
+go run exit=1
+=== Bug 4: DevelopmentCodeFragment ignores identifier case
+--- userfunc
+vet exit=0
+invoice
+userfunc/main.go:7  DevelopmentCodeFragment  The function Println() calls the typical debug function Print() which is mostly only used during development.
+userfunc/main.go:9  DevelopmentCodeFragment  The function main() calls the typical debug function Println() which is mostly only used during development.
+messgo go exit=2
+--- dotimport
+vet exit=0
+x
+dotimport/main.go:5  DevelopmentCodeFragment  The function main() calls the typical debug function Println() which is mostly only used during development.
+messgo go exit=2
+--- control: qualified fmt.Println
+--- qualified
+vet exit=0
+x
+messgo go exit=0
+=== Bug 5: SARIF artifactLocation.uri is not percent-encoded
+messgo exit=2
+uri-reference checker present: True
+'100%/b.go' | valid uri-reference: False | decodes to: '100%/b.go' | file exists: True
+'my pkg/a#1.go' | valid uri-reference: False | decodes to: 'my pkg/a' | file exists: False
+--- validation with the validator for the schema's declared draft
+validator: Draft7Validator uri-reference checker present: True
+ERROR ['runs', 0, 'results', 0, 'locations', 0, 'physicalLocation', 'artifactLocation', 'uri'] '100%/b.go' is not a 'uri-reference'
+ERROR ['runs', 0, 'results', 1, 'locations', 0, 'physicalLocation', 'artifactLocation', 'uri'] 'my pkg/a#1.go' is not a 'uri-reference'
+errors: 2

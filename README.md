@@ -148,7 +148,8 @@ Exploratory testing: [2026-09-19 CLI journeys](docs/exploratory-testing/2026-09-
 [2026-10-10 naming and report context](docs/exploratory-testing/2026-10-10-naming-and-report-context.md),
 [2026-10-17 gate, explicitness, and Docker](docs/exploratory-testing/2026-10-17-gate-explicitness-docker.md),
 [2026-11-01 CLI gate and effects](docs/exploratory-testing/2026-11-01-cli-gate-and-effects.md),
-[2026-11-09 CLI policy and reports](docs/exploratory-testing/2026-11-09-cli-policy.md).
+[2026-11-09 CLI policy and reports](docs/exploratory-testing/2026-11-09-cli-policy.md),
+[2026-12-05 unused code, design rules and SARIF paths](docs/exploratory-testing/2026-12-05-unused-design-sarif.md).
 
 Development checks:
 

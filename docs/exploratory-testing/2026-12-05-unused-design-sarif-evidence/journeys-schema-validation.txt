@@ -1,0 +1,4 @@
+$ python -I validate_sarif.py sarif-schema-2.1.0.json j3.sarif
+validator: Draft7Validator uri-reference checker present: True
+ERROR ['runs', 0, 'results', 0, 'locations', 0, 'physicalLocation', 'artifactLocation', 'uri'] 'my pkg/a #1.go' is not a 'uri-reference'
+errors: 1

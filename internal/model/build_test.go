@@ -396,3 +396,44 @@ func TestParenthesizedTypeSpecDeclaresClassAndInterface(t *testing.T) {
 		})
 	}
 }
+
+func TestNestedInterfacesCollectedForNonTopLevel(t *testing.T) {
+	f, err := ParseSource("fixture.go", []byte("package fixture\n"+
+		"type res struct{}\n"+
+		"func (res) flush() {}\n"+
+		"func Run(v any) { if f, ok := v.(interface{ flush() }); ok { f.flush() } }\n"+
+		"type holder struct { f interface{ flush() } }\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(f.Interfaces) != 0 {
+		t.Fatalf("Interfaces = %d, want 0 (named top-level only)", len(f.Interfaces))
+	}
+	if len(f.NestedInterfaces) != 2 {
+		t.Fatalf("NestedInterfaces = %d, want 2", len(f.NestedInterfaces))
+	}
+	for _, fn := range f.AllFuncs {
+		if fn.Name == "flush" && !f.InterfaceMethodSatisfied(fn) {
+			t.Errorf("InterfaceMethodSatisfied(flush) = false, want true via nested interfaces")
+		}
+	}
+}
+
+func TestNestedInterfaceFunctionLocalNamed(t *testing.T) {
+	f, err := ParseSource("fixture.go", []byte("package fixture\n"+
+		"type res struct{}\n"+
+		"func (res) flush() {}\n"+
+		"func Run() { type flusher interface{ flush() }; var f flusher = res{}; f.flush() }\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, i := range f.NestedInterfaces {
+		if i.Name == "flusher" && len(i.Methods) == 1 && i.Methods[0].Name == "flush" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("NestedInterfaces = %+v, want function-local flusher with flush", f.NestedInterfaces)
+	}
+}

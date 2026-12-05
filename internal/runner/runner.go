@@ -87,9 +87,10 @@ func annotatePackageGroup(group []*model.File) {
 	}
 	mutated := util.MutatedGlobalNames(asts)
 	var (
-		pkgClasses    []*model.Class
-		pkgInterfaces []*model.Interface
-		pkgFunctions  []*model.Function
+		pkgClasses          []*model.Class
+		pkgInterfaces       []*model.Interface
+		pkgNestedInterfaces []*model.Interface
+		pkgFunctions        []*model.Function
 	)
 	classByName := map[string]*model.Class{}
 	for _, f := range group {
@@ -98,6 +99,7 @@ func annotatePackageGroup(group []*model.File) {
 			classByName[c.Name] = c
 		}
 		pkgInterfaces = append(pkgInterfaces, f.Interfaces...)
+		pkgNestedInterfaces = append(pkgNestedInterfaces, f.NestedInterfaces...)
 		pkgFunctions = append(pkgFunctions, f.Functions...)
 	}
 	pkgAliases := util.TypeAliasNames(asts)
@@ -107,6 +109,7 @@ func annotatePackageGroup(group []*model.File) {
 	for _, f := range group {
 		f.PackageClasses = pkgClasses
 		f.PackageInterfaces = pkgInterfaces
+		f.PackageNestedInterfaces = pkgNestedInterfaces
 		f.PackageTypeIndex = pkgTypeIndex
 		f.PackageMapTypes = packageMapTypes
 		f.PackageTypeDefs = pkgTypeDefs

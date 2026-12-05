@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). This pr
 - A verification skill checks bounded promoted selectors against Go's type checker.
 
 ### Fixed
+- Fix `UnusedPrivateMethod` false positives for methods required by interfaces that are not top-level named types. Interface methods are now collected from every interface type in the package — type assertions, type switches, generic constraints, composite literals, struct fields, signatures, and function-local declarations — so such methods count as used when their signature matches (#337).
 - Resolve dot-imported package calls (`import . "os"`, `import . "syscall"`, `import . "fmt"`) in `model.Calls`, `ExitExpression`, and `explicitness` so bare exported calls like `Exit(1)` and `Println(1)` are detected just like qualified calls (#332).
 - Report caller-visible field writes through slice-of-struct elements (`s[i].Field`) as `ImplicitOutput` in `explicitness` and `explicitness-strict`. Slice indexing now resolves the element type, and an index or field selection through shared storage preserves its outer storage and parameter origin (#331).
 - Allow 180 seconds per test execution in the pre-push mutation check. The CLI explicitness golden test on the model package legitimately takes 68-134 seconds on a shared host, so the previous 30-second timeout made the mandatory hook fail on coverage collection before any mutant ran (follow-up to #331, #316).

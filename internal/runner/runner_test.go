@@ -1480,3 +1480,13 @@ func TestExplicitnessPromotedGenericAliasAcrossFiles(t *testing.T) {
 		t.Errorf("got %d caller slice writes, want 1; violations: %+v", outputs, rep.Violations)
 	}
 }
+
+func TestCrossFileNestedInterfaceSatisfiesMethod(t *testing.T) {
+	violations := runPackageUnusedCode(t, map[string]string{
+		"types.go": "package p\n\ntype Res struct{}\n\nfunc (Res) flush() {}\n",
+		"use.go":   "package p\n\nfunc Run(v any) {\n\tif f, ok := v.(interface{ flush() }); ok {\n\t\tf.flush()\n\t}\n}\n",
+	}, "UnusedPrivateMethod")
+	if len(violations) != 0 {
+		t.Fatalf("violations = %+v, want none: nested interface in sibling file satisfies flush()", violations)
+	}
+}

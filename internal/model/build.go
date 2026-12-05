@@ -56,8 +56,54 @@ func (b *fileBuilder) line(p token.Pos) int { return PhysicalSpan(b.f, p, p).Lin
 func (b *fileBuilder) build() {
 	b.aliases = util.TypeAliasNames([]*ast.File{b.f.Syntax})
 	b.collectTypes()
+	b.collectNestedInterfaces()
 	b.collectFuncs()
 	b.f.Constants = collectConstants(b.f)
+}
+
+// collectNestedInterfaces collects interface types that are not top-level
+// named declarations, so interface-satisfaction analysis sees methods
+// required by anonymous, function-local, constraint, field, and similar
+// interface forms. Top-level interfaces are already in f.Interfaces.
+func (b *fileBuilder) collectNestedInterfaces() {
+	seen := make(map[*ast.InterfaceType]bool, len(b.ifaces))
+	for _, i := range b.ifaces {
+		seen[i.Iface] = true
+	}
+	ast.Inspect(b.f.Syntax, func(n ast.Node) bool {
+		switch node := n.(type) {
+		case *ast.TypeSpec:
+			if t, ok := ast.Unparen(node.Type).(*ast.InterfaceType); ok && !seen[t] {
+				seen[t] = true
+				b.addNestedInterface(node, t)
+			}
+		case *ast.InterfaceType:
+			if !seen[node] {
+				seen[node] = true
+				b.addNestedInterface(nil, node)
+			}
+		}
+		return true
+	})
+}
+
+func (b *fileBuilder) addNestedInterface(ts *ast.TypeSpec, t *ast.InterfaceType) {
+	i := &Interface{
+		Line:    b.line(t.Pos()),
+		EndLine: b.line(t.End()),
+		File:    b.f,
+		Iface:   t,
+	}
+	if ts != nil {
+		i.Name = ts.Name.Name
+		i.TypeParams = typeParamNamesOf(ts.TypeParams)
+		i.Line = b.line(ts.Pos())
+		i.EndLine = b.line(ts.End())
+		i.Exported = ts.Name.IsExported()
+		i.Spec = ts
+	}
+	b.collectInterfaceMethods(i, t)
+	b.f.NestedInterfaces = append(b.f.NestedInterfaces, i)
 }
 
 func (b *fileBuilder) collectTypes() {

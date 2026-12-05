@@ -1,28 +1,38 @@
-build.go:109:109 ImplicitOutput fileBuilder.collectTypeSpec: The method collectTypeSpec() has an implicit output: write through local i. Return it instead.
-build.go:116:116 UnknownEffect fileBuilder.collectFuncs: The method collectFuncs() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-build.go:121:121 UnknownEffect fileBuilder.collectFuncs: The method collectFuncs() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-build.go:143:143 ImplicitOutput fileBuilder.collectFields: The method collectFields() has an implicit output: write through local c. Return it instead.
-build.go:143:143 ImplicitOutput fileBuilder.collectFields: The method collectFields() has an implicit output: write through parameter c. Return it instead.
-build.go:143:143 ImplicitOutput fileBuilder.collectFields: The method collectFields() has an implicit output: write through parameter st. Return it instead.
-build.go:143:143 UnknownEffect fileBuilder.collectFields: The method collectFields() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-build.go:148:148 UnknownEffect fileBuilder.collectFields: The method collectFields() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:105:105 ImplicitOutput fileBuilder.addNestedInterface: The method addNestedInterface() has an implicit output: write through local i. Return it instead.
+build.go:105:105 ImplicitOutput fileBuilder.addNestedInterface: The method addNestedInterface() has an implicit output: write through parameter t. Return it instead.
+build.go:110:110 UnknownEffect fileBuilder.collectTypes: The method collectTypes() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:120:120 ImplicitOutput fileBuilder.collectTypes: The method collectTypes() has an implicit output: write through local c. Return it instead.
+build.go:120:120 ImplicitOutput fileBuilder.collectTypes: The method collectTypes() has an implicit output: write through local i. Return it instead.
+build.go:120:120 UnknownEffect fileBuilder.collectTypes: The method collectTypes() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:126:126 UnknownEffect fileBuilder.collectTypeSpec: The method collectTypeSpec() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:132:132 UnknownEffect fileBuilder.collectTypeSpec: The method collectTypeSpec() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:140:140 ImplicitOutput fileBuilder.collectTypeSpec: The method collectTypeSpec() has an implicit output: write through local c. Return it instead.
+build.go:140:140 ImplicitOutput fileBuilder.collectTypeSpec: The method collectTypeSpec() has an implicit output: write through parameter ts. Return it instead.
+build.go:155:155 ImplicitOutput fileBuilder.collectTypeSpec: The method collectTypeSpec() has an implicit output: write through local i. Return it instead.
 build.go:15:15 ImplicitInput Parse: The function Parse() has an implicit input: os.ReadFile. Pass it in as an argument.
-build.go:172:172 ImplicitOutput fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an implicit output: write through local i. Return it instead.
-build.go:172:172 ImplicitOutput fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an implicit output: write through parameter i. Return it instead.
-build.go:172:172 ImplicitOutput fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an implicit output: write through parameter it. Return it instead.
-build.go:172:172 UnknownEffect fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-build.go:180:180 UnknownEffect fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:162:162 UnknownEffect fileBuilder.collectFuncs: The method collectFuncs() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:167:167 UnknownEffect fileBuilder.collectFuncs: The method collectFuncs() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:189:189 ImplicitOutput fileBuilder.collectFields: The method collectFields() has an implicit output: write through local c. Return it instead.
+build.go:189:189 ImplicitOutput fileBuilder.collectFields: The method collectFields() has an implicit output: write through parameter c. Return it instead.
+build.go:189:189 ImplicitOutput fileBuilder.collectFields: The method collectFields() has an implicit output: write through parameter st. Return it instead.
+build.go:189:189 UnknownEffect fileBuilder.collectFields: The method collectFields() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:194:194 UnknownEffect fileBuilder.collectFields: The method collectFields() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 build.go:19:19 ImplicitOutput Parse: The function Parse() has an implicit output: write through local b. Return it instead.
 build.go:19:19 ImplicitOutput Parse: The function Parse() has an implicit output: write through local c. Return it instead.
 build.go:19:19 ImplicitOutput Parse: The function Parse() has an implicit output: write through local i. Return it instead.
 build.go:19:19 UnknownEffect Parse: The function Parse() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 build.go:19:19 UnknownEffect Parse: The function Parse() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-build.go:211:211 UnknownEffect fileBuilder.buildFunc: The method buildFunc() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-build.go:211:211 UnknownEffect fileBuilder.buildFunc: The method buildFunc() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-build.go:241:241 UnknownEffect fileBuilder.params: The method params() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-build.go:241:241 UnknownEffect fileBuilder.params: The method params() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:218:218 ImplicitOutput fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an implicit output: write through local i. Return it instead.
+build.go:218:218 ImplicitOutput fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an implicit output: write through parameter i. Return it instead.
+build.go:218:218 ImplicitOutput fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an implicit output: write through parameter it. Return it instead.
+build.go:218:218 UnknownEffect fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:226:226 UnknownEffect fileBuilder.collectInterfaceMethods: The method collectInterfaceMethods() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 build.go:24:24 UnknownEffect ParseSource: The function ParseSource() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-build.go:320:320 UnknownEffect docText: The function docText() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:257:257 UnknownEffect fileBuilder.buildFunc: The method buildFunc() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:257:257 UnknownEffect fileBuilder.buildFunc: The method buildFunc() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:287:287 UnknownEffect fileBuilder.params: The method params() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:287:287 UnknownEffect fileBuilder.params: The method params() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:366:366 UnknownEffect docText: The function docText() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 build.go:41:41 ImplicitOutput ParseSource: The function ParseSource() has an implicit output: write through local b. Return it instead.
 build.go:41:41 ImplicitOutput ParseSource: The function ParseSource() has an implicit output: write through local c. Return it instead.
 build.go:41:41 ImplicitOutput ParseSource: The function ParseSource() has an implicit output: write through local i. Return it instead.
@@ -34,14 +44,17 @@ build.go:57:57 UnknownEffect fileBuilder.build: The method build() has an unknow
 build.go:57:57 UnknownEffect fileBuilder.build: The method build() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 build.go:58:58 ImplicitOutput fileBuilder.build: The method build() has an implicit output: write through local c. Return it instead.
 build.go:58:58 ImplicitOutput fileBuilder.build: The method build() has an implicit output: write through local i. Return it instead.
-build.go:64:64 UnknownEffect fileBuilder.collectTypes: The method collectTypes() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-build.go:74:74 ImplicitOutput fileBuilder.collectTypes: The method collectTypes() has an implicit output: write through local c. Return it instead.
-build.go:74:74 ImplicitOutput fileBuilder.collectTypes: The method collectTypes() has an implicit output: write through local i. Return it instead.
-build.go:74:74 UnknownEffect fileBuilder.collectTypes: The method collectTypes() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-build.go:80:80 UnknownEffect fileBuilder.collectTypeSpec: The method collectTypeSpec() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-build.go:86:86 UnknownEffect fileBuilder.collectTypeSpec: The method collectTypeSpec() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-build.go:94:94 ImplicitOutput fileBuilder.collectTypeSpec: The method collectTypeSpec() has an implicit output: write through local c. Return it instead.
-build.go:94:94 ImplicitOutput fileBuilder.collectTypeSpec: The method collectTypeSpec() has an implicit output: write through parameter ts. Return it instead.
+build.go:69:69 UnknownEffect fileBuilder.collectNestedInterfaces: The method collectNestedInterfaces() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:73:73 UnknownEffect fileBuilder.collectNestedInterfaces: The method collectNestedInterfaces() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:76:76 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable seen. Pass it in as an argument.
+build.go:76:76 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+build.go:77:77 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable seen. Return it instead.
+build.go:78:78 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: write through local b. Return it instead.
+build.go:78:78 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: write through local i. Return it instead.
+build.go:78:78 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: write through parameter n. Return it instead.
+build.go:78:78 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:92:92 UnknownEffect fileBuilder.addNestedInterface: The method addNestedInterface() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+build.go:92:92 UnknownEffect fileBuilder.addNestedInterface: The method addNestedInterface() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 call_resolution.go:18:18 UnknownEffect ResolveCall: The function ResolveCall() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 call_resolution.go:35:35 UnknownEffect lexicalReceiverType: The function lexicalReceiverType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 call_resolution.go:35:35 UnknownEffect lexicalReceiverType: The function lexicalReceiverType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
@@ -263,53 +276,51 @@ member_selection.go:979:979 UnknownEffect appendEmbeddedSearches: The function a
 member_selection.go:984:984 UnknownEffect appendEmbeddedSearches: The function appendEmbeddedSearches() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 member_selection.go:98:98 UnknownEffect indexMemberAliases: The function indexMemberAliases() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 member_selection.go:990:990 ImplicitOutput appendEmbeddedSearches: The function appendEmbeddedSearches() has an implicit output: write through parameter index. Return it instead.
-model.go:129:129 UnknownEffect File.MemberSelectedForType: The method MemberSelectedForType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:132:132 UnknownEffect File.MemberSelectedForType: The method MemberSelectedForType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:138:138 UnknownEffect SelectedMemberUses: The function SelectedMemberUses() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:138:138 UnknownEffect SelectedMemberUses: The function SelectedMemberUses() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:143:143 UnknownEffect File.collectSelectedMemberUses: The method collectSelectedMemberUses() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:143:143 UnknownEffect File.collectSelectedMemberUses: The method collectSelectedMemberUses() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:144:144 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable f. Return it instead.
-model.go:144:144 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: write through local f. Return it instead.
-model.go:144:144 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:144:144 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:149:149 UnknownEffect File.collectInterfaceMethods: The method collectInterfaceMethods() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:149:149 UnknownEffect File.collectInterfaceMethods: The method collectInterfaceMethods() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:150:150 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable f. Pass it in as an argument.
-model.go:162:162 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable visited. Pass it in as an argument.
-model.go:165:165 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable visited. Return it instead.
-model.go:167:167 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable sigs. Pass it in as an argument.
-model.go:167:167 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable sigs. Return it instead.
-model.go:170:170 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable byName. Pass it in as an argument.
-model.go:171:171 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable visit. Pass it in as an argument.
-model.go:171:171 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:176:176 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:178:178 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable f. Return it instead.
-model.go:189:189 UnknownEffect File.InterfaceMethodSatisfied: The method InterfaceMethodSatisfied() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:189:189 UnknownEffect File.InterfaceMethodSatisfied: The method InterfaceMethodSatisfied() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:191:191 ImplicitInput File.InterfaceMethodSatisfied: The method InterfaceMethodSatisfied() has an implicit input: package variable typeNameRun. Pass it in as an argument.
-model.go:203:203 ImplicitInput sameSignature: The function sameSignature() has an implicit input: package variable typeNameRun. Pass it in as an argument.
-model.go:203:203 UnknownEffect sameSignature: The function sameSignature() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:225:225 UnknownEffect <module>: The function <module>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:228:228 ImplicitInput sameType: The function sameType() has an implicit input: package variable typeNameRun. Pass it in as an argument.
-model.go:228:228 UnknownEffect sameType: The function sameType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:232:232 ImplicitInput canonicalType: The function canonicalType() has an implicit input: package variable typeNameRun. Pass it in as an argument.
-model.go:232:232 UnknownEffect canonicalType: The function canonicalType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:251:251 UnknownEffect PhysicalSpan: The function PhysicalSpan() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:251:251 UnknownEffect PhysicalSpan: The function PhysicalSpan() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:259:259 UnknownEffect File.physicalSpan: The method physicalSpan() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:259:259 UnknownEffect File.physicalSpan: The method physicalSpan() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:267:267 UnknownEffect File.EffectiveLinesOfCode: The method EffectiveLinesOfCode() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:267:267 UnknownEffect File.EffectiveLinesOfCode: The method EffectiveLinesOfCode() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:268:268 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable f. Pass it in as an argument.
-model.go:268:268 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable f. Return it instead.
-model.go:268:268 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:328:328 UnknownEffect Function.IsMethod: The method IsMethod() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-model.go:337:337 UnknownEffect functionIdentifierReadFacts: The function functionIdentifierReadFacts() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:338:338 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable f. Pass it in as an argument.
-model.go:338:338 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable cache. Return it instead.
-model.go:338:338 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-model.go:344:344 UnknownEffect Function.NodeType: The method NodeType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:142:142 UnknownEffect File.MemberSelectedForType: The method MemberSelectedForType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:145:145 UnknownEffect File.MemberSelectedForType: The method MemberSelectedForType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:151:151 UnknownEffect SelectedMemberUses: The function SelectedMemberUses() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:151:151 UnknownEffect SelectedMemberUses: The function SelectedMemberUses() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:156:156 UnknownEffect File.collectSelectedMemberUses: The method collectSelectedMemberUses() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:156:156 UnknownEffect File.collectSelectedMemberUses: The method collectSelectedMemberUses() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:157:157 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable f. Return it instead.
+model.go:157:157 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: write through local f. Return it instead.
+model.go:157:157 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:157:157 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:162:162 UnknownEffect File.collectInterfaceMethods: The method collectInterfaceMethods() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:162:162 UnknownEffect File.collectInterfaceMethods: The method collectInterfaceMethods() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:163:163 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable f. Return it instead.
+model.go:163:163 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: write through parameter ifaces. Return it instead.
+model.go:163:163 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:171:171 UnknownEffect File.allInterfaces: The method allInterfaces() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:197:197 ImplicitOutput interfaceMethodSigs: The function interfaceMethodSigs() has an implicit output: write through parameter ifaces. Return it instead.
+model.go:197:197 UnknownEffect interfaceMethodSigs: The function interfaceMethodSigs() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:207:207 UnknownEffect interfaceSigCollector.indexNames: The method indexNames() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:213:213 UnknownEffect interfaceSigCollector.visit: The method visit() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:236:236 UnknownEffect File.InterfaceMethodSatisfied: The method InterfaceMethodSatisfied() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:236:236 UnknownEffect File.InterfaceMethodSatisfied: The method InterfaceMethodSatisfied() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:238:238 ImplicitInput File.InterfaceMethodSatisfied: The method InterfaceMethodSatisfied() has an implicit input: package variable typeNameRun. Pass it in as an argument.
+model.go:250:250 ImplicitInput sameSignature: The function sameSignature() has an implicit input: package variable typeNameRun. Pass it in as an argument.
+model.go:250:250 UnknownEffect sameSignature: The function sameSignature() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:272:272 UnknownEffect <module>: The function <module>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:275:275 ImplicitInput sameType: The function sameType() has an implicit input: package variable typeNameRun. Pass it in as an argument.
+model.go:275:275 UnknownEffect sameType: The function sameType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:279:279 ImplicitInput canonicalType: The function canonicalType() has an implicit input: package variable typeNameRun. Pass it in as an argument.
+model.go:279:279 UnknownEffect canonicalType: The function canonicalType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:298:298 UnknownEffect PhysicalSpan: The function PhysicalSpan() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:298:298 UnknownEffect PhysicalSpan: The function PhysicalSpan() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:306:306 UnknownEffect File.physicalSpan: The method physicalSpan() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:306:306 UnknownEffect File.physicalSpan: The method physicalSpan() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:314:314 UnknownEffect File.EffectiveLinesOfCode: The method EffectiveLinesOfCode() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:314:314 UnknownEffect File.EffectiveLinesOfCode: The method EffectiveLinesOfCode() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:315:315 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable f. Pass it in as an argument.
+model.go:315:315 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable f. Return it instead.
+model.go:315:315 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:375:375 UnknownEffect Function.IsMethod: The method IsMethod() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+model.go:384:384 UnknownEffect functionIdentifierReadFacts: The function functionIdentifierReadFacts() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:385:385 ImplicitInput <lambda>: The function <lambda>() has an implicit input: captured variable f. Pass it in as an argument.
+model.go:385:385 ImplicitOutput <lambda>: The function <lambda>() has an implicit output: captured variable cache. Return it instead.
+model.go:385:385 UnknownEffect <lambda>: The function <lambda>() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+model.go:391:391 UnknownEffect Function.NodeType: The method NodeType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 promoted.go:101:101 ImplicitOutput promotedMemberCollector.tryEnqueueIface: The method tryEnqueueIface() has an implicit output: write through parameter queue. Return it instead.
 promoted.go:109:109 UnknownEffect promotedMemberCollector.processClassQueue: The method processClassQueue() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 promoted.go:111:111 ImplicitOutput promotedMemberCollector.processClassQueue: The method processClassQueue() has an implicit output: write through parameter ifaceQueue. Return it instead.

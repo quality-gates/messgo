@@ -3809,3 +3809,16 @@ func Run() {
 		}
 	})
 }
+
+func TestExplicitnessResolvesCallsThroughPointerConversions(t *testing.T) {
+	src := `
+var count int
+type view struct{}
+func (*view) bump() int { count++; return count }
+func Run() int { return (*view)(nil).bump() }
+`
+	hits := analyze(t, src, "explicitness")
+	if !slices.Contains(hits, hit{"ImplicitInput", 5}) {
+		t.Fatalf("expected ImplicitInput on the caller; got %v", hits)
+	}
+}

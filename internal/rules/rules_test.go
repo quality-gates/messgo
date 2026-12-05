@@ -3733,5 +3733,7 @@ func Run(v any) {
 `
 		hits := analyze(t, src, "controversial")
 		mustNotHave(t, hits, "CamelCaseClassName")
+		hits = analyze(t, src, "naming")
+		mustNotHave(t, hits, "ShortClassName")
 	})
 }

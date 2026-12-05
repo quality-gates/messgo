@@ -596,7 +596,25 @@ func (c *memberTypeResolver) callResultTypes(call *ast.CallExpr, types map[strin
 	if sel, ok := fun.(*ast.SelectorExpr); ok {
 		return resolveSelectorCall(c, sel, types)
 	}
+	if star, ok := fun.(*ast.StarExpr); ok {
+		return c.pointerConversionTypes(star)
+	}
 	return nil
+}
+
+// pointerConversionTypes is the result of a conversion such as (*T)(x), which
+// has the members of T. A call through a dereferenced function pointer has the
+// same syntax, so only a package type name makes the call a conversion.
+func (c *memberTypeResolver) pointerConversionTypes(star *ast.StarExpr) []memberVarType {
+	target, typeArgs := genericCallFun(unwrapParen(star.X))
+	id, ok := target.(*ast.Ident)
+	if !ok {
+		return nil
+	}
+	if _, ok := c.typeDefs[id.Name]; !ok {
+		return nil
+	}
+	return []memberVarType{conversionType(id, typeArgs)}
 }
 
 // genericCallFun unwraps an explicit generic instantiation in call position,

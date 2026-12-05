@@ -3737,3 +3737,75 @@ func Run(v any) {
 		mustNotHave(t, hits, "ShortClassName")
 	})
 }
+
+func TestUnusedPrivateMemberThroughPointerConversions(t *testing.T) {
+	for _, tc := range []struct{ name, src string }{
+		{"direct selection", `
+type view struct{ code int }
+type wire struct{ code int }
+func Run() { println((*view)(&wire{}).code, wire{}.code) }
+`},
+		{"method on assigned result", `
+type view struct{}
+func (*view) show() {}
+type wire struct{}
+func Run() {
+	v := (*view)(&wire{})
+	v.show()
+}
+`},
+		{"nil operand", `
+type view struct{ code int }
+func Run() {
+	v := (*view)(nil)
+	println(v.code)
+}
+`},
+		{"defined-type operand", `
+type view struct{ code int }
+type wire view
+func Run() {
+	var w wire
+	v := (*view)(&w)
+	println(v.code)
+}
+`},
+		{"package variable", `
+type view struct{ code int }
+var shared = (*view)(nil)
+func Run() { println(shared.code) }
+`},
+		{"alias target", `
+type view struct{ code int }
+type seen = view
+func Run() { println((*seen)(nil).code) }
+`},
+		{"generic target", `
+type item struct{ code int }
+type box[T any] struct{ value T }
+func Run() { println((*box[item])(nil).value.code) }
+`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			hits := analyze(t, tc.src, "unusedcode")
+			mustNotHave(t, hits, "UnusedPrivateField", "UnusedPrivateMethod")
+		})
+	}
+
+	t.Run("only the target member is used", func(t *testing.T) {
+		src := `
+type view struct{ code, dead int }
+type wire struct{ code int }
+func (*view) unused() {}
+func Run() {
+	v := (*view)(&wire{})
+	println(v.code)
+}
+`
+		hits := analyze(t, src, "unusedcode")
+		want := []hit{{"UnusedPrivateField", 2}, {"UnusedPrivateField", 3}, {"UnusedPrivateMethod", 4}}
+		if !slices.Equal(hits, want) {
+			t.Fatalf("hits = %v, want %v", hits, want)
+		}
+	})
+}

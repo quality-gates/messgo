@@ -1514,3 +1514,33 @@ func TestGenericConversionAndBinding(t *testing.T) {
 		t.Errorf("canonicalTypedMember empty = %+v", got)
 	}
 }
+
+func TestPointerConversionResultTypeNeedsPackageType(t *testing.T) {
+	f, err := ParseSource("conv.go", []byte(`package p
+type view struct{}
+type box[T any] struct{}
+type pair[K, V any] struct{}
+`))
+	if err != nil {
+		t.Fatalf("ParseSource: %v", err)
+	}
+	resolver := &newMemberSelectionCollector(f).types
+	for source, want := range map[string]string{
+		"(*view)(x)":            "view",
+		"((*(view)))(x)":        "view",
+		"(*box[view])(x)":       "box[view]",
+		"(*pair[view, int])(x)": "pair[view,int]",
+		"(*fn)(x)":              "",
+		"(*holder.fn)(x)":       "",
+		"(*funcs[0])(x)":        "",
+	} {
+		expr, err := parser.ParseExpr(source)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := resolver.resolvedType(expr, map[string]memberVarType{})
+		if got.canonical() != want {
+			t.Errorf("resolvedType(%q) = %q, want %q", source, got.canonical(), want)
+		}
+	}
+}

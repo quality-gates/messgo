@@ -93,41 +93,43 @@ locals.go:53:53 UnknownEffect UnreadParameters: The function UnreadParameters() 
 locals.go:67:67 UnknownEffect bindingRead: The function bindingRead() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 locals.go:82:82 UnknownEffect localCollector.add: The method add() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 locals.go:88:88 UnknownEffect localCollector.add: The method add() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1030:1030 UnknownEffect memberTypeResolver.classMemberTypeTyped: The method classMemberTypeTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1030:1030 UnknownEffect memberTypeResolver.classMemberTypeTyped: The method classMemberTypeTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1038:1038 UnknownEffect memberTypeResolver.promotedMemberPathTyped: The method promotedMemberPathTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1038:1038 UnknownEffect memberTypeResolver.promotedMemberPathTyped: The method promotedMemberPathTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1002:1002 UnknownEffect appendEmbeddedSearches: The function appendEmbeddedSearches() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1008:1008 ImplicitOutput appendEmbeddedSearches: The function appendEmbeddedSearches() has an implicit output: write through parameter index. Return it instead.
 member_selection.go:103:103 ImplicitOutput indexMemberAliases: The function indexMemberAliases() has an implicit output: write through parameter classByName. Return it instead.
-member_selection.go:1046:1046 ImplicitOutput memberTypeResolver.lookupMemberTyped: The method lookupMemberTyped() has an implicit output: write through parameter visiting. Return it instead.
-member_selection.go:1046:1046 UnknownEffect memberTypeResolver.lookupMemberTyped: The method lookupMemberTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1046:1046 UnknownEffect memberTypeResolver.lookupMemberTyped: The method lookupMemberTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1051:1051 UnknownEffect functionResultTypes: The function functionResultTypes() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1051:1051 UnknownEffect functionResultTypes: The function functionResultTypes() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1061:1061 UnknownEffect functionResultTypesWithSubst: The function functionResultTypesWithSubst() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1061:1061 UnknownEffect functionResultTypesWithSubst: The function functionResultTypesWithSubst() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1068:1068 UnknownEffect functionResultType: The function functionResultType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1068:1068 UnknownEffect functionResultType: The function functionResultType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1048:1048 UnknownEffect memberTypeResolver.classMemberTypeTyped: The method classMemberTypeTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1048:1048 UnknownEffect memberTypeResolver.classMemberTypeTyped: The method classMemberTypeTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1056:1056 UnknownEffect memberTypeResolver.promotedMemberPathTyped: The method promotedMemberPathTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1056:1056 UnknownEffect memberTypeResolver.promotedMemberPathTyped: The method promotedMemberPathTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1064:1064 ImplicitOutput memberTypeResolver.lookupMemberTyped: The method lookupMemberTyped() has an implicit output: write through parameter visiting. Return it instead.
+member_selection.go:1064:1064 UnknownEffect memberTypeResolver.lookupMemberTyped: The method lookupMemberTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1064:1064 UnknownEffect memberTypeResolver.lookupMemberTyped: The method lookupMemberTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1069:1069 UnknownEffect functionResultTypes: The function functionResultTypes() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1069:1069 UnknownEffect functionResultTypes: The function functionResultTypes() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 member_selection.go:106:106 ImplicitOutput indexMemberAliases: The function indexMemberAliases() has an implicit output: write through parameter ifaceByName. Return it instead.
-member_selection.go:1072:1072 UnknownEffect functionResultTypeWithSubst: The function functionResultTypeWithSubst() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1072:1072 UnknownEffect functionResultTypeWithSubst: The function functionResultTypeWithSubst() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1135:1135 UnknownEffect memberVarType.empty: The method empty() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1145:1145 UnknownEffect memberVarType.canonical: The method canonical() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1079:1079 UnknownEffect functionResultTypesWithSubst: The function functionResultTypesWithSubst() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1079:1079 UnknownEffect functionResultTypesWithSubst: The function functionResultTypesWithSubst() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1086:1086 UnknownEffect functionResultType: The function functionResultType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1086:1086 UnknownEffect functionResultType: The function functionResultType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1090:1090 UnknownEffect functionResultTypeWithSubst: The function functionResultTypeWithSubst() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1090:1090 UnknownEffect functionResultTypeWithSubst: The function functionResultTypeWithSubst() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1153:1153 UnknownEffect memberVarType.empty: The method empty() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 member_selection.go:115:115 ImplicitOutput memberTypeDefs: The function memberTypeDefs() has an implicit output: write through parameter classes. Return it instead.
 member_selection.go:115:115 ImplicitOutput memberTypeDefs: The function memberTypeDefs() has an implicit output: write through parameter f. Return it instead.
-member_selection.go:1169:1169 UnknownEffect memberVarTypeFromString: The function memberVarTypeFromString() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1173:1173 UnknownEffect memberVarTypeFromString: The function memberVarTypeFromString() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1185:1185 UnknownEffect typeBinding.lookup: The method lookup() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1191:1191 UnknownEffect typeBinding.lookup: The method lookup() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1198:1198 UnknownEffect memberVarTypeOf: The function memberVarTypeOf() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1198:1198 UnknownEffect memberVarTypeOf: The function memberVarTypeOf() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1207:1207 UnknownEffect memberVarTypeOfSubst: The function memberVarTypeOfSubst() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1207:1207 UnknownEffect memberVarTypeOfSubst: The function memberVarTypeOfSubst() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1225:1225 UnknownEffect memberVarTypeOfSubstOther: The function memberVarTypeOfSubstOther() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1225:1225 UnknownEffect memberVarTypeOfSubstOther: The function memberVarTypeOfSubstOther() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1242:1242 UnknownEffect mapMemberVarType: The function mapMemberVarType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1242:1242 UnknownEffect mapMemberVarType: The function mapMemberVarType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:1253:1253 UnknownEffect genericMemberVarType: The function genericMemberVarType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:1253:1253 UnknownEffect genericMemberVarType: The function genericMemberVarType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1163:1163 UnknownEffect memberVarType.canonical: The method canonical() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1187:1187 UnknownEffect memberVarTypeFromString: The function memberVarTypeFromString() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1191:1191 UnknownEffect memberVarTypeFromString: The function memberVarTypeFromString() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1203:1203 UnknownEffect typeBinding.lookup: The method lookup() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1209:1209 UnknownEffect typeBinding.lookup: The method lookup() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1216:1216 UnknownEffect memberVarTypeOf: The function memberVarTypeOf() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1216:1216 UnknownEffect memberVarTypeOf: The function memberVarTypeOf() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1225:1225 UnknownEffect memberVarTypeOfSubst: The function memberVarTypeOfSubst() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1225:1225 UnknownEffect memberVarTypeOfSubst: The function memberVarTypeOfSubst() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1243:1243 UnknownEffect memberVarTypeOfSubstOther: The function memberVarTypeOfSubstOther() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1243:1243 UnknownEffect memberVarTypeOfSubstOther: The function memberVarTypeOfSubstOther() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1260:1260 UnknownEffect mapMemberVarType: The function mapMemberVarType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1260:1260 UnknownEffect mapMemberVarType: The function mapMemberVarType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:1271:1271 UnknownEffect genericMemberVarType: The function genericMemberVarType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:1271:1271 UnknownEffect genericMemberVarType: The function genericMemberVarType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 member_selection.go:128:128 UnknownEffect memberSelectionCollector.packageTypes: The method packageTypes() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 member_selection.go:128:128 UnknownEffect memberSelectionCollector.packageTypes: The method packageTypes() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 member_selection.go:137:137 UnknownEffect memberSelectionCollector.collectFunc: The method collectFunc() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
@@ -227,55 +229,55 @@ member_selection.go:578:578 UnknownEffect memberTypeResolver.callType: The metho
 member_selection.go:578:578 UnknownEffect memberTypeResolver.callType: The method callType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 member_selection.go:589:589 UnknownEffect memberTypeResolver.callResultTypes: The method callResultTypes() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 member_selection.go:589:589 UnknownEffect memberTypeResolver.callResultTypes: The method callResultTypes() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:609:609 UnknownEffect genericCallFun: The function genericCallFun() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:609:609 UnknownEffect genericCallFun: The function genericCallFun() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:632:632 UnknownEffect conversionType: The function conversionType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:632:632 UnknownEffect conversionType: The function conversionType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:637:637 UnknownEffect resolveIdentCall: The function resolveIdentCall() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:637:637 UnknownEffect resolveIdentCall: The function resolveIdentCall() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:665:665 UnknownEffect genericCallSubst: The function genericCallSubst() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:665:665 UnknownEffect genericCallSubst: The function genericCallSubst() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:687:687 UnknownEffect inferredTypeArgFor: The function inferredTypeArgFor() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:687:687 UnknownEffect inferredTypeArgFor: The function inferredTypeArgFor() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:609:609 UnknownEffect memberTypeResolver.pointerConversionTypes: The method pointerConversionTypes() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:609:609 UnknownEffect memberTypeResolver.pointerConversionTypes: The method pointerConversionTypes() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:627:627 UnknownEffect genericCallFun: The function genericCallFun() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:627:627 UnknownEffect genericCallFun: The function genericCallFun() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:650:650 UnknownEffect conversionType: The function conversionType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:650:650 UnknownEffect conversionType: The function conversionType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:655:655 UnknownEffect resolveIdentCall: The function resolveIdentCall() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:655:655 UnknownEffect resolveIdentCall: The function resolveIdentCall() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:683:683 UnknownEffect genericCallSubst: The function genericCallSubst() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:683:683 UnknownEffect genericCallSubst: The function genericCallSubst() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:705:705 UnknownEffect inferredTypeArgFor: The function inferredTypeArgFor() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:705:705 UnknownEffect inferredTypeArgFor: The function inferredTypeArgFor() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 member_selection.go:70:70 UnknownEffect newMemberSelectionCollector: The function newMemberSelectionCollector() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:728:728 UnknownEffect inferredTypeArg: The function inferredTypeArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:731:731 UnknownEffect inferredTypeArg: The function inferredTypeArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:745:745 UnknownEffect inferredNonGenericArg: The function inferredNonGenericArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:745:745 UnknownEffect inferredNonGenericArg: The function inferredNonGenericArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:760:760 UnknownEffect inferredContainerArg: The function inferredContainerArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:760:760 UnknownEffect inferredContainerArg: The function inferredContainerArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:765:765 UnknownEffect inferredVariadicArg: The function inferredVariadicArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:765:765 UnknownEffect inferredVariadicArg: The function inferredVariadicArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:774:774 UnknownEffect inferredMapArg: The function inferredMapArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:774:774 UnknownEffect inferredMapArg: The function inferredMapArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:798:798 UnknownEffect inferredGenericArg: The function inferredGenericArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:798:798 UnknownEffect inferredGenericArg: The function inferredGenericArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:815:815 UnknownEffect resolveSelectorCall: The function resolveSelectorCall() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:815:815 UnknownEffect resolveSelectorCall: The function resolveSelectorCall() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:746:746 UnknownEffect inferredTypeArg: The function inferredTypeArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:749:749 UnknownEffect inferredTypeArg: The function inferredTypeArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:763:763 UnknownEffect inferredNonGenericArg: The function inferredNonGenericArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:763:763 UnknownEffect inferredNonGenericArg: The function inferredNonGenericArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:778:778 UnknownEffect inferredContainerArg: The function inferredContainerArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:778:778 UnknownEffect inferredContainerArg: The function inferredContainerArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:783:783 UnknownEffect inferredVariadicArg: The function inferredVariadicArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:783:783 UnknownEffect inferredVariadicArg: The function inferredVariadicArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:792:792 UnknownEffect inferredMapArg: The function inferredMapArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:792:792 UnknownEffect inferredMapArg: The function inferredMapArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:816:816 UnknownEffect inferredGenericArg: The function inferredGenericArg() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:816:816 UnknownEffect inferredGenericArg: The function inferredGenericArg() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 member_selection.go:81:81 ImplicitOutput newMemberSelectionCollector: The function newMemberSelectionCollector() has an implicit output: write through parameter f. Return it instead.
-member_selection.go:847:847 UnknownEffect embeddedMemberSearch.effectiveType: The method effectiveType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:868:868 ImplicitOutput lookupMethod: The function lookupMethod() has an implicit output: write through parameter visiting. Return it instead.
-member_selection.go:868:868 UnknownEffect lookupMethod: The function lookupMethod() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:868:868 UnknownEffect lookupMethod: The function lookupMethod() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:876:876 ImplicitOutput lookupMethodTyped: The function lookupMethodTyped() has an implicit output: write through parameter visiting. Return it instead.
-member_selection.go:876:876 UnknownEffect lookupMethodTyped: The function lookupMethodTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:876:876 UnknownEffect lookupMethodTyped: The function lookupMethodTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:884:884 ImplicitOutput selectMember: The function selectMember() has an implicit output: write through parameter visiting. Return it instead.
-member_selection.go:884:884 UnknownEffect selectMember: The function selectMember() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:884:884 UnknownEffect selectMember: The function selectMember() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:891:891 ImplicitOutput selectMemberTyped: The function selectMemberTyped() has an implicit output: write through parameter visiting. Return it instead.
-member_selection.go:891:891 UnknownEffect selectMemberTyped: The function selectMemberTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:891:891 UnknownEffect selectMemberTyped: The function selectMemberTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:910:910 ImplicitOutput selectMemberLevel: The function selectMemberLevel() has an implicit output: write through parameter visiting. Return it instead.
-member_selection.go:916:916 UnknownEffect selectMemberLevel: The function selectMemberLevel() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:916:916 UnknownEffect selectMemberLevel: The function selectMemberLevel() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:929:929 UnknownEffect directSelection: The function directSelection() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:934:934 UnknownEffect directSelection: The function directSelection() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:954:954 ImplicitOutput interfaceMethod: The function interfaceMethod() has an implicit output: write through parameter visiting. Return it instead.
-member_selection.go:979:979 UnknownEffect appendEmbeddedSearches: The function appendEmbeddedSearches() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
-member_selection.go:984:984 UnknownEffect appendEmbeddedSearches: The function appendEmbeddedSearches() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:833:833 UnknownEffect resolveSelectorCall: The function resolveSelectorCall() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:833:833 UnknownEffect resolveSelectorCall: The function resolveSelectorCall() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:865:865 UnknownEffect embeddedMemberSearch.effectiveType: The method effectiveType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:886:886 ImplicitOutput lookupMethod: The function lookupMethod() has an implicit output: write through parameter visiting. Return it instead.
+member_selection.go:886:886 UnknownEffect lookupMethod: The function lookupMethod() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:886:886 UnknownEffect lookupMethod: The function lookupMethod() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:894:894 ImplicitOutput lookupMethodTyped: The function lookupMethodTyped() has an implicit output: write through parameter visiting. Return it instead.
+member_selection.go:894:894 UnknownEffect lookupMethodTyped: The function lookupMethodTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:894:894 UnknownEffect lookupMethodTyped: The function lookupMethodTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:902:902 ImplicitOutput selectMember: The function selectMember() has an implicit output: write through parameter visiting. Return it instead.
+member_selection.go:902:902 UnknownEffect selectMember: The function selectMember() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:902:902 UnknownEffect selectMember: The function selectMember() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:909:909 ImplicitOutput selectMemberTyped: The function selectMemberTyped() has an implicit output: write through parameter visiting. Return it instead.
+member_selection.go:909:909 UnknownEffect selectMemberTyped: The function selectMemberTyped() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:909:909 UnknownEffect selectMemberTyped: The function selectMemberTyped() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:928:928 ImplicitOutput selectMemberLevel: The function selectMemberLevel() has an implicit output: write through parameter visiting. Return it instead.
+member_selection.go:934:934 UnknownEffect selectMemberLevel: The function selectMemberLevel() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:934:934 UnknownEffect selectMemberLevel: The function selectMemberLevel() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:947:947 UnknownEffect directSelection: The function directSelection() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
+member_selection.go:952:952 UnknownEffect directSelection: The function directSelection() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
+member_selection.go:972:972 ImplicitOutput interfaceMethod: The function interfaceMethod() has an implicit output: write through parameter visiting. Return it instead.
 member_selection.go:98:98 UnknownEffect indexMemberAliases: The function indexMemberAliases() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
-member_selection.go:990:990 ImplicitOutput appendEmbeddedSearches: The function appendEmbeddedSearches() has an implicit output: write through parameter index. Return it instead.
+member_selection.go:997:997 UnknownEffect appendEmbeddedSearches: The function appendEmbeddedSearches() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 model.go:142:142 UnknownEffect File.MemberSelectedForType: The method MemberSelectedForType() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.
 model.go:145:145 UnknownEffect File.MemberSelectedForType: The method MemberSelectedForType() has an unknown effect: unresolved call. Analyze the callee before classifying it as a calculation.
 model.go:151:151 UnknownEffect SelectedMemberUses: The function SelectedMemberUses() has an unknown effect: receiver effect. Analyze the callee before classifying it as a calculation.

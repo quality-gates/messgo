@@ -3582,3 +3582,158 @@ var _ = []person{
 		}
 	})
 }
+
+func TestUnusedPrivateMethodNonTopLevelInterfaces(t *testing.T) {
+	cases := map[string]string{
+		"type assertion": `
+type res struct{}
+func (res) flush() {}
+func Run(v any) {
+	if f, ok := v.(interface{ flush() }); ok {
+		f.flush()
+	}
+}
+`,
+		"type switch": `
+type res struct{}
+func (res) flush() {}
+func Run(v any) {
+	switch f := v.(type) {
+	case interface{ flush() }:
+		f.flush()
+	}
+}
+`,
+		"generic constraint": `
+type node struct{}
+func (node) reset() {}
+func resetAll[T interface{ reset() }](xs ...T) {
+	for _, x := range xs {
+		x.reset()
+	}
+}
+func Run() { resetAll(node{}) }
+`,
+		"composite literal element": `
+type leaf struct{}
+func (leaf) visit() {}
+func Run() {
+	for _, v := range []interface{ visit() }{leaf{}} {
+		v.visit()
+	}
+}
+`,
+		"struct field": `
+type res struct{}
+func (res) flush() {}
+type holder struct {
+	f interface{ flush() }
+}
+func Run() {
+	h := holder{f: res{}}
+	h.f.flush()
+}
+`,
+		"function-local named interface": `
+type res struct{}
+func (res) flush() {}
+func Run() {
+	type flusher interface{ flush() }
+	var f flusher = res{}
+	f.flush()
+}
+`,
+		"var declaration": `
+type res struct{}
+func (res) flush() {}
+var f interface{ flush() } = res{}
+func Run() { f.flush() }
+`,
+		"function parameter": `
+type res struct{}
+func (res) flush() {}
+func Run(f interface{ flush() }) { f.flush() }
+`,
+		"map value": `
+type res struct{}
+func (res) flush() {}
+func Run() {
+	m := map[string]interface{ flush() }{"k": res{}}
+	m["k"].flush()
+}
+`,
+		"parenthesized assertion": `
+type res struct{}
+func (res) flush() {}
+func Run(v any) {
+	if f, ok := v.((interface{ flush() })); ok {
+		f.flush()
+	}
+}
+`,
+		"embedded named interface": `
+type res struct{}
+func (res) flush() {}
+type base interface{ flush() }
+func Run() {
+	var f interface{ base } = res{}
+	f.flush()
+}
+`,
+		"top-level control": `
+type res struct{}
+func (res) flush() {}
+type flusher interface{ flush() }
+func Run() {
+	var f flusher = res{}
+	f.flush()
+}
+`,
+	}
+	for name, src := range cases {
+		t.Run(name, func(t *testing.T) {
+			hits := analyze(t, src, "unusedcode")
+			mustNotHave(t, hits, "UnusedPrivateMethod")
+		})
+	}
+
+	t.Run("genuinely unused still flagged", func(t *testing.T) {
+		src := `
+type res struct{}
+func (res) flush() {}
+func Run() {}
+`
+		hits := analyze(t, src, "unusedcode")
+		mustHave(t, hits, "UnusedPrivateMethod")
+	})
+
+	t.Run("signature-incompatible interface method still flagged", func(t *testing.T) {
+		src := `
+type res struct{}
+func (res) flush() {}
+func Run(v any) {
+	if f, ok := v.(interface{ flush(int) }); ok {
+		f.flush(1)
+	}
+}
+`
+		hits := analyze(t, src, "unusedcode")
+		mustHave(t, hits, "UnusedPrivateMethod")
+	})
+
+	t.Run("anonymous interface is not a named interface artifact", func(t *testing.T) {
+		src := `
+type res struct{}
+func (res) flush() {}
+func Run(v any) {
+	if f, ok := v.(interface{ flush() }); ok {
+		f.flush()
+	}
+}
+`
+		hits := analyze(t, src, "controversial")
+		mustNotHave(t, hits, "CamelCaseClassName")
+		hits = analyze(t, src, "naming")
+		mustNotHave(t, hits, "ShortClassName")
+	})
+}

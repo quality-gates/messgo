@@ -396,3 +396,118 @@ func TestParenthesizedTypeSpecDeclaresClassAndInterface(t *testing.T) {
 		})
 	}
 }
+
+func TestNestedInterfacesCollectedForNonTopLevel(t *testing.T) {
+	f, err := ParseSource("fixture.go", []byte("package fixture\n"+
+		"type res struct{}\n"+
+		"func (res) flush() {}\n"+
+		"func Run(v any) { if f, ok := v.(interface{ flush() }); ok { f.flush() } }\n"+
+		"type holder struct { f interface{ flush() } }\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(f.Interfaces) != 0 {
+		t.Fatalf("Interfaces = %d, want 0 (named top-level only)", len(f.Interfaces))
+	}
+	if len(f.NestedInterfaces) != 2 {
+		t.Fatalf("NestedInterfaces = %d, want 2", len(f.NestedInterfaces))
+	}
+	for _, fn := range f.AllFuncs {
+		if fn.Name == "flush" && !f.InterfaceMethodSatisfied(fn) {
+			t.Errorf("InterfaceMethodSatisfied(flush) = false, want true via nested interfaces")
+		}
+	}
+}
+
+func parseNestedMetadataFixture(t *testing.T) *File {
+	t.Helper()
+	src := "package fixture\n" +
+		"type Top interface{ top() }\n" +
+		"type Pair struct{ X int }\n" +
+		"func Run(v any) {\n" +
+		"\ttype local struct{}\n" +
+		"\t_ = local{}\n" +
+		"\ttype Flusher[T any] interface{ flush(T) }\n" +
+		"\ttype cache interface{ reset() }\n" +
+		"\tif f, ok := v.(interface{ flush() }); ok { f.flush() }\n" +
+		"\t_ = Flusher[int](nil)\n" +
+		"\t_ = cache(nil)\n" +
+		"}\n"
+	f, err := ParseSource("fixture.go", []byte(src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return f
+}
+
+func nestedByName(f *File) map[string]*Interface {
+	byName := map[string]*Interface{}
+	for _, i := range f.NestedInterfaces {
+		byName[i.Name] = i
+	}
+	return byName
+}
+
+func TestNestedInterfacesTopLevelExclusion(t *testing.T) {
+	f := parseNestedMetadataFixture(t)
+	if len(f.Interfaces) != 1 || f.Interfaces[0].Name != "Top" {
+		t.Fatalf("Interfaces = %+v, want only Top", f.Interfaces)
+	}
+	if len(f.NestedInterfaces) != 3 {
+		t.Fatalf("NestedInterfaces = %+v, want Flusher, cache and the anonymous assertion only", f.NestedInterfaces)
+	}
+	for _, i := range f.NestedInterfaces {
+		if i.Iface == nil || i.File != f || i.Iface == f.Interfaces[0].Iface {
+			t.Errorf("NestedInterfaces[%q] Iface/File = %v/%v, want non-nil/%v and not Top's", i.Name, i.Iface, i.File, f)
+		}
+	}
+	for _, bad := range []string{"Top", "Pair", "local"} {
+		if _, ok := nestedByName(f)[bad]; ok {
+			t.Errorf("NestedInterfaces contains top-level/non-interface TypeSpec %q", bad)
+		}
+	}
+}
+
+func TestNestedInterfacesLocalMetadata(t *testing.T) {
+	byName := nestedByName(parseNestedMetadataFixture(t))
+	flusher := byName["Flusher"]
+	if flusher == nil || !flusher.Exported || flusher.Spec == nil {
+		t.Fatalf("Flusher = %+v, want exported with Spec", flusher)
+	}
+	if len(flusher.TypeParams) != 1 || flusher.TypeParams[0] != "T" || flusher.Line != 7 || flusher.EndLine != 7 {
+		t.Errorf("Flusher TypeParams/lines = %v %d-%d, want [T] 7-7", flusher.TypeParams, flusher.Line, flusher.EndLine)
+	}
+	cache := byName["cache"]
+	if cache == nil || cache.Exported || cache.Spec == nil || cache.Line != 8 || cache.EndLine != 8 {
+		t.Errorf("cache = %+v, want unexported, Spec set, lines 8-8", cache)
+	}
+}
+
+func TestNestedInterfacesAnonymousMetadata(t *testing.T) {
+	anon := nestedByName(parseNestedMetadataFixture(t))[""]
+	if anon == nil || anon.Spec != nil || anon.Line != 9 || anon.EndLine != 9 {
+		t.Fatalf("anonymous = %+v, want Spec nil, lines 9-9", anon)
+	}
+	if len(anon.Methods) != 1 || anon.Methods[0].Name != "flush" {
+		t.Errorf("anonymous Methods = %+v, want [flush]", anon.Methods)
+	}
+}
+
+func TestNestedInterfaceFunctionLocalNamed(t *testing.T) {
+	f, err := ParseSource("fixture.go", []byte("package fixture\n"+
+		"type res struct{}\n"+
+		"func (res) flush() {}\n"+
+		"func Run() { type flusher interface{ flush() }; var f flusher = res{}; f.flush() }\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, i := range f.NestedInterfaces {
+		if i.Name == "flusher" && len(i.Methods) == 1 && i.Methods[0].Name == "flush" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("NestedInterfaces = %+v, want function-local flusher with flush", f.NestedInterfaces)
+	}
+}

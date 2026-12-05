@@ -44,7 +44,14 @@ type File struct {
 	Package    string
 	Classes    []*Class
 	Interfaces []*Interface
-	Functions  []*Function
+	// NestedInterfaces holds interface types that are not top-level named
+	// type declarations: anonymous interfaces in assertions, type switches,
+	// constraints, composite literals, struct fields and signatures, and
+	// function-local named interfaces. They are kept out of Interfaces so
+	// named-interface rules (size, naming) do not fire on unnamed types;
+	// InterfaceMethodSatisfied still considers them.
+	NestedInterfaces []*Interface
+	Functions        []*Function
 	// AllFuncs includes both free functions and methods, in source order.
 	AllFuncs []*Function
 	// Constants includes package-level and function-scoped constants, in
@@ -85,6 +92,12 @@ type PackageScope struct {
 	// cross-file interface-satisfaction analysis. When nil (file analyzed in
 	// isolation), rules fall back to this file's own Interfaces.
 	PackageInterfaces []*Interface
+	// PackageNestedInterfaces holds all non-top-level interface types from
+	// every file in this file's package. It is populated by the runner after
+	// parsing, enabling cross-file interface-satisfaction analysis for
+	// anonymous and function-local interfaces. When nil (file analyzed in
+	// isolation), rules fall back to this file's own NestedInterfaces.
+	PackageNestedInterfaces []*Interface
 	// PackageTypeIndex is the lazily built type-name index shared by files in
 	// this package. It is populated by the runner after parsing. When nil, the
 	// file builds an isolated index from its own package scope.
@@ -147,44 +160,78 @@ func (f *File) collectSelectedMemberUses() {
 
 func (f *File) collectInterfaceMethods() {
 	f.analysis.ifaceMethodsOnce.Do(func() {
-		ifaces := f.Interfaces
-		if f.PackageInterfaces != nil {
-			ifaces = f.PackageInterfaces
-		}
-		byName := make(map[string]*Interface, len(ifaces))
-		for _, i := range ifaces {
-			byName[i.Name] = i
-		}
-		visited := map[string]bool{}
-		sigs := map[string][]*Function{}
-		var visit func(i *Interface)
-		visit = func(i *Interface) {
-			if visited[i.Name] {
-				return
-			}
-			visited[i.Name] = true
-			for _, m := range i.Methods {
-				sigs[m.Name] = append(sigs[m.Name], m)
-			}
-			for _, e := range i.Embeds {
-				if emb := byName[e]; emb != nil {
-					visit(emb)
-				}
-			}
-		}
-		for _, i := range ifaces {
-			visit(i)
-		}
-		f.analysis.ifaceMethodSigs = sigs
+		f.analysis.ifaceMethodSigs = interfaceMethodSigs(f.allInterfaces())
 	})
 }
 
+// allInterfaces returns the named and nested interfaces visible to this
+// file: the package-wide sets when the runner populated them, otherwise
+// this file's own.
+func (f *File) allInterfaces() []*Interface {
+	ifaces := f.Interfaces
+	if f.PackageInterfaces != nil {
+		ifaces = f.PackageInterfaces
+	}
+	nested := f.NestedInterfaces
+	if f.PackageNestedInterfaces != nil {
+		nested = f.PackageNestedInterfaces
+	}
+	all := make([]*Interface, 0, len(ifaces)+len(nested))
+	all = append(all, ifaces...)
+	all = append(all, nested...)
+	return all
+}
+
+type interfaceSigCollector struct {
+	byName  map[string]*Interface
+	visited map[*Interface]bool
+	sigs    map[string][]*Function
+}
+
+func interfaceMethodSigs(ifaces []*Interface) map[string][]*Function {
+	c := &interfaceSigCollector{
+		byName:  make(map[string]*Interface, len(ifaces)),
+		visited: map[*Interface]bool{},
+		sigs:    map[string][]*Function{},
+	}
+	c.indexNames(ifaces)
+	for _, i := range ifaces {
+		c.visit(i)
+	}
+	return c.sigs
+}
+
+func (c *interfaceSigCollector) indexNames(ifaces []*Interface) {
+	for _, i := range ifaces {
+		if i.Name != "" {
+			c.byName[i.Name] = i
+		}
+	}
+}
+
+func (c *interfaceSigCollector) visit(i *Interface) {
+	if c.visited[i] {
+		return
+	}
+	c.visited[i] = true
+	for _, m := range i.Methods {
+		c.sigs[m.Name] = append(c.sigs[m.Name], m)
+	}
+	for _, e := range i.Embeds {
+		if emb := c.byName[e]; emb != nil {
+			c.visit(emb)
+		}
+	}
+}
+
 // InterfaceMethodSatisfied reports whether fn (a concrete method) matches a
-// same-named method declared by some interface in this file's package (or this
-// file if analyzed in isolation), i.e. the method could satisfy that
-// interface's method set. Matching requires identical parameter and result
-// types, in order; a method whose signature differs from every same-named
-// interface method satisfies nothing. Computed at most once per file.
+// same-named method declared by some interface — top-level named or nested
+// (anonymous, function-local, constraint, field, and similar forms) — in
+// this file's package (or this file if analyzed in isolation), i.e. the
+// method could satisfy that interface's method set. Matching requires
+// identical parameter and result types, in order; a method whose signature
+// differs from every same-named interface method satisfies nothing.
+// Computed at most once per file.
 func (f *File) InterfaceMethodSatisfied(fn *Function) bool {
 	f.collectInterfaceMethods()
 	for _, im := range f.analysis.ifaceMethodSigs[fn.Name] {

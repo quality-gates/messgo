@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). This pr
 
 ## [Unreleased]
 
+## [0.5.14] - 2026-11-11
+
 ### Added
 - An exploratory report and replay cover unused-member findings, design rules and SARIF paths (#337-#341).
 - A CLI contract test compares findings for equivalent parenthesized Go forms.

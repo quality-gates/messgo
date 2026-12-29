@@ -206,10 +206,12 @@ func f(a, b bool) {
 
 func TestIdenticalBranchesSwitchReportsEachDuplicateOnce(t *testing.T) {
 	// The default matches case 0, so it is reported before cases 2 and 3.
+	// Case -1 starts no group. The explicit empty statement in case 4 does.
 	assertIdenticalBranchesLines(t, `package sample
 
 func f(x int) {
 	switch x {
+	case -1:
 	case 0:
 		println("other")
 	case 1:
@@ -218,11 +220,13 @@ func f(x int) {
 		println("same")
 	case 3:
 		println("same")
+	case 4: ;
+	case 5:
 	default:
 		println("other")
 	}
 }
-`, 13, 9, 11)
+`, 16, 10, 12, 15)
 }
 
 func TestIdenticalBranchesDistinctSwitchAllocations(t *testing.T) {

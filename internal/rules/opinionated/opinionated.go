@@ -146,13 +146,12 @@ func (r *IdenticalBranches) checkBranches(c *rule.Context, fn *model.Function, b
 	first := make(map[string]int, len(branches))
 	duplicates := make([][]int, len(branches))
 	for i := range branches {
-		if len(branches[i].body) == 0 {
-			continue
-		}
+		// An empty branch can match an earlier explicit semicolon, but
+		// only a non-empty statement list can start a group.
 		body := formatStmts(branches[i].body, fset)
 		if j, ok := first[body]; ok {
 			duplicates[j] = append(duplicates[j], i)
-		} else {
+		} else if len(branches[i].body) > 0 {
 			first[body] = i
 		}
 	}

@@ -140,17 +140,24 @@ type branch struct {
 // checkBranches reports every branch whose body repeats an earlier non-empty
 // branch, once per duplicate.
 func (r *IdenticalBranches) checkBranches(c *rule.Context, fn *model.Function, branches []branch, fset *token.FileSet) {
-	reported := map[int]bool{}
+	if len(branches) < 2 {
+		return
+	}
+	first := make(map[string]int, len(branches))
+	duplicates := make([][]int, len(branches))
 	for i := range branches {
-		if len(branches[i].body) == 0 {
-			continue
+		// An empty branch can match an earlier explicit semicolon, but
+		// only a non-empty statement list can start a group.
+		body := formatStmts(branches[i].body, fset)
+		if j, ok := first[body]; ok {
+			duplicates[j] = append(duplicates[j], i)
+		} else if len(branches[i].body) > 0 {
+			first[body] = i
 		}
-		for j := i + 1; j < len(branches); j++ {
-			// An empty branch j never matches the non-empty branch i.
-			if reported[j] || !stmtsEqual(branches[i].body, branches[j].body, fset) {
-				continue
-			}
-			reported[j] = true
+	}
+	// Report duplicates in the order of their first matching branch.
+	for _, group := range duplicates {
+		for _, j := range group {
 			line := model.PhysicalSpan(fn.File, branches[j].pos, branches[j].pos).Line
 			c.ReportFuncAt(fn, line, line, string(fn.NodeType()), fn.Name)
 		}
@@ -177,12 +184,6 @@ func caseBranches(body *ast.BlockStmt) []branch {
 		}
 	}
 	return branches
-}
-
-// stmtsEqual reports whether two statement lists produce identical formatted
-// output, which is a practical test for "the same code".
-func stmtsEqual(a, b []ast.Stmt, fset *token.FileSet) bool {
-	return formatStmts(a, fset) == formatStmts(b, fset)
 }
 
 func formatStmts(stmts []ast.Stmt, fset *token.FileSet) string {

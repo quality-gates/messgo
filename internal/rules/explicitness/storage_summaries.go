@@ -20,6 +20,7 @@ type storageSummaryCache struct {
 	queued       map[*storageSummary]bool
 	bodyCalls    map[*ast.BlockStmt]map[*ast.BlockStmt]bool
 	hasCycle     bool
+	directCalls  map[*ast.CallExpr]map[*ast.BlockStmt]*model.Function
 	inlineSites  map[string]*ast.Ident
 }
 
@@ -62,6 +63,7 @@ func (c *storageSummaryCache) forFile(file *model.File) *storageSummaryCache {
 		c.queued = map[*storageSummary]bool{}
 		c.bodyCalls = map[*ast.BlockStmt]map[*ast.BlockStmt]bool{}
 		c.hasCycle = false
+		c.directCalls = map[*ast.CallExpr]map[*ast.BlockStmt]*model.Function{}
 		c.inlineSites = map[string]*ast.Ident{}
 		c.current, c.pending = nil, nil
 	}
@@ -84,9 +86,9 @@ func collectStorageDependencies(fn *model.Function, d *storageDependencies) {
 	if fn == nil || fn.Body == nil || d.bodies[fn.Body] {
 		return
 	}
-	// Only completed walks are cached. Copy their transitive dependencies
-	// without sharing the sets that this walk extends.
-	if known := d.known[fn.Body]; known != nil {
+	// Copy a completed walk only for the root's first callee. Later callees
+	// may share dependencies, so let the visited check skip common bodies.
+	if known := d.known[fn.Body]; known != nil && len(d.bodies) == 1 {
 		maps.Copy(d.objects, known.objects)
 		maps.Copy(d.bodies, known.bodies)
 		return

@@ -13,7 +13,15 @@ func callContext(s *scope, call *ast.CallExpr) string {
 }
 
 func executeStorageCall(w *ownershipFlow, call *ast.CallExpr) bool {
-	targets := storageTargets(w.s, call.Fun, w.current)
+	targets := w.summaries.directCalls[call]
+	if targets == nil {
+		targets = storageTargets(w.s, call.Fun, w.current)
+		// A declared function always resolves to the same target. Variables
+		// and methods must still be resolved in the current state.
+		if id, ok := ast.Unparen(call.Fun).(*ast.Ident); ok && id.Obj != nil && id.Obj.Kind == ast.Fun {
+			w.summaries.directCalls[call] = targets
+		}
+	}
 	if len(targets) == 0 {
 		return false
 	}

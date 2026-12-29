@@ -112,6 +112,26 @@ func Zero() { x := zero(); x.B[0] = 1 }
 	assertFindings(t, findings, "ImplicitOutput Zero: write through local x")
 }
 
+func TestExplicitnessStorageSummaryKeepsIteratorAlias(t *testing.T) {
+	const source = `package p
+func first(seq func(func([]int) bool)) []int {
+ alias := seq
+ for value := range alias { return value }
+ return nil
+}
+func Run(seq func(func([]int) bool)) { x := first(seq); x[0]++ }
+`
+	code, findings, stderr := runAddressChild(t, "explicitness", source, "")
+	if code != ExitViolation || stderr != "" {
+		t.Fatalf("exit = %d, stderr = %q", code, stderr)
+	}
+	assertFindings(t, findings,
+		"UnknownEffect first: range over function",
+		"UnknownEffect Run: range over function",
+		"ImplicitOutput Run: write through local x",
+	)
+}
+
 func TestExplicitnessStorageSummaryKeepsRecursiveEntries(t *testing.T) {
 	const source = `package p
 type Box struct { Next *Box; Items []int }

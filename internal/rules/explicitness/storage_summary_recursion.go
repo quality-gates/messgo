@@ -13,11 +13,18 @@ func (c *storageSummaryCache) recursiveCall(fn *model.Function) bool {
 		return false
 	}
 	from := c.current.fn.Body
+	// Replaying an existing edge cannot introduce the first cycle. Once a
+	// cycle exists, even older edges may have become recursive.
+	if !c.hasCycle && c.bodyCalls[from][fn.Body] {
+		return false
+	}
 	if c.bodyCalls[from] == nil {
 		c.bodyCalls[from] = map[*ast.BlockStmt]bool{}
 	}
 	c.bodyCalls[from][fn.Body] = true
-	return c.bodyReaches(fn.Body, from, map[*ast.BlockStmt]bool{})
+	recursive := c.bodyReaches(fn.Body, from, map[*ast.BlockStmt]bool{})
+	c.hasCycle = c.hasCycle || recursive
+	return recursive
 }
 
 func (c *storageSummaryCache) bodyReaches(from, target *ast.BlockStmt, seen map[*ast.BlockStmt]bool) bool {

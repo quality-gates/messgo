@@ -19,6 +19,7 @@ type storageSummaryCache struct {
 	pending      []*storageSummary
 	queued       map[*storageSummary]bool
 	bodyCalls    map[*ast.BlockStmt]map[*ast.BlockStmt]bool
+	hasCycle     bool
 	inlineSites  map[string]*ast.Ident
 }
 
@@ -50,6 +51,7 @@ type storageSummary struct {
 type storageDependencies struct {
 	objects map[*ast.Object]bool
 	bodies  map[*ast.BlockStmt]bool
+	known   map[*ast.BlockStmt]*storageDependencies
 }
 
 func (c *storageSummaryCache) forFile(file *model.File) *storageSummaryCache {
@@ -59,6 +61,7 @@ func (c *storageSummaryCache) forFile(file *model.File) *storageSummaryCache {
 		c.dependencies = map[*ast.BlockStmt]*storageDependencies{}
 		c.queued = map[*storageSummary]bool{}
 		c.bodyCalls = map[*ast.BlockStmt]map[*ast.BlockStmt]bool{}
+		c.hasCycle = false
 		c.inlineSites = map[string]*ast.Ident{}
 		c.current, c.pending = nil, nil
 	}
@@ -71,7 +74,7 @@ func (c *storageSummaryCache) depends(fn *model.Function) *storageDependencies {
 	if prior := c.dependencies[fn.Body]; prior != nil {
 		return prior
 	}
-	d := &storageDependencies{objects: map[*ast.Object]bool{}, bodies: map[*ast.BlockStmt]bool{}}
+	d := &storageDependencies{objects: map[*ast.Object]bool{}, bodies: map[*ast.BlockStmt]bool{}, known: c.dependencies}
 	collectStorageDependencies(fn, d)
 	c.dependencies[fn.Body] = d
 	return d
@@ -79,6 +82,13 @@ func (c *storageSummaryCache) depends(fn *model.Function) *storageDependencies {
 
 func collectStorageDependencies(fn *model.Function, d *storageDependencies) {
 	if fn == nil || fn.Body == nil || d.bodies[fn.Body] {
+		return
+	}
+	// Only completed walks are cached. Copy their transitive dependencies
+	// without sharing the sets that this walk extends.
+	if known := d.known[fn.Body]; known != nil {
+		maps.Copy(d.objects, known.objects)
+		maps.Copy(d.bodies, known.bodies)
 		return
 	}
 	d.bodies[fn.Body] = true
@@ -268,8 +278,23 @@ func sameStorageType(a, b ast.Expr) bool {
 	return false
 }
 
+// Equal entries must share every binding's origins. Any one pair can rule
+// out a candidate before comparing the full state.
+func entryOrigin(entry state) (*ast.Object, *ast.Object) {
+	for binding, fact := range entry.bindings {
+		for origin := range fact.origins {
+			return binding, origin
+		}
+	}
+	return nil, nil
+}
+
 func (c *storageSummaryCache) lookup(body *ast.BlockStmt, entry state, strict bool) *storageSummary {
+	binding, origin := entryOrigin(entry)
 	for _, summary := range c.entries[body] {
+		if _, ok := summary.entry.bindings[binding].origins[origin]; origin != nil && !ok {
+			continue
+		}
 		if summary.strict == strict && sameStorageEntry(summary.entry, entry) {
 			return summary
 		}

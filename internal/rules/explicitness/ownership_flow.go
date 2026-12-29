@@ -45,6 +45,11 @@ type ownershipFlow struct {
 }
 
 func recordSnapshot(w *ownershipFlow, position token.Pos) {
+	// A callee summary keeps the exit, result and mutations. Only the outer
+	// walk needs per-position snapshots for later effect analysis.
+	if w.summaries.current != nil {
+		return
+	}
 	w.s.ownership = append(w.s.ownership, ownershipSnapshot{position, cloneState(w.current)})
 }
 

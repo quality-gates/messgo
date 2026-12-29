@@ -1,7 +1,9 @@
 package opinionated
 
 import (
+	"fmt"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/quality-gates/messgo/internal/model"
@@ -203,19 +205,42 @@ func f(a, b bool) {
 }
 
 func TestIdenticalBranchesSwitchReportsEachDuplicateOnce(t *testing.T) {
+	// The default matches case 0, so it is reported before cases 2 and 3.
 	assertIdenticalBranchesLines(t, `package sample
 
 func f(x int) {
 	switch x {
+	case 0:
+		println("other")
 	case 1:
 		println("same")
 	case 2:
 		println("same")
 	case 3:
 		println("same")
+	default:
+		println("other")
 	}
 }
-`, 7, 9)
+`, 13, 9, 11)
+}
+
+func TestIdenticalBranchesDistinctSwitchAllocations(t *testing.T) {
+	allocs := func(arms int) float64 {
+		var src strings.Builder
+		src.WriteString("package sample\nfunc f(x int) int {\nswitch x {\n")
+		for i := range arms {
+			fmt.Fprintf(&src, "case %d: return %d\n", i, i)
+		}
+		src.WriteString("default: return -1\n}\n}\n")
+		return testing.AllocsPerRun(3, func() {
+			assertIdenticalBranchesLines(t, src.String())
+		})
+	}
+	// Allow room above the expected 4x growth. Pairwise formatting needs about 16x.
+	if small, large := allocs(32), allocs(128); large > 8*small {
+		t.Fatalf("allocations for 32 and 128 cases: %.0f and %.0f", small, large)
+	}
 }
 
 func TestIdenticalBranchesTypeSwitch(t *testing.T) {

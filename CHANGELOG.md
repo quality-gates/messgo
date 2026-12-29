@@ -12,6 +12,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). This pr
 - An exploratory report and replay cover CLI policy and JSON reports.
 - A verification skill checks bounded promoted selectors against Go's type checker.
 
+### Changed
+- `IdenticalBranches` formats each non-empty branch at most once. This speeds up large switches and keeps the same findings in the same order (#297).
+
 ### Fixed
 - Resolve a pointer conversion such as `(*T)(x)` to `T`, directly or through an assigned variable, so `UnusedPrivateField` and `UnusedPrivateMethod` no longer report members used through the conversion. The explicitness rules now follow method calls through such a conversion, so a caller can gain findings that come from the method (#338).
 - Fix `UnusedPrivateMethod` false positives for methods required by interfaces that are not top-level named types. Interface methods are now collected from every interface type in the package — type assertions, type switches, generic constraints, composite literals, struct fields, signatures, and function-local declarations — so such methods count as used when their signature matches (#337).
